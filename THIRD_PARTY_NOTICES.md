@@ -6,6 +6,7 @@ De MIT-licentie in LICENSE geldt voor de oorspronkelijke Bindtopia-code en docum
 - Pokémon-kaartafbeeldingen worden extern geladen. De rechten blijven bij de respectieve rechthebbenden; ze vallen niet onder onze softwarelicentie. Er is geen algemene gebruikslicentie voor dit project vastgesteld.
 - Tesseract.js en Tesseract.js-core: Apache-2.0, extern op verzoek geladen via jsDelivr. Zie https://github.com/naptha/tesseract.js/blob/master/LICENSE.md en https://github.com/naptha/tesseract.js-core. Taalmodellen komen van de Tesseract-distributie via tessdata.projectnaptha.com.
 - De native iPhone-app gebruikt Apple SDK’s volgens de toepasselijke Apple-voorwaarden. De MIT-licentie verleent geen rechten op die SDK’s.
+- De App Store-badge (Apple) en de Google Play-badge (Google) in dist/assets/partners/ zijn handelsmerken van hun eigenaars. Ze worden alleen gebruikt als knop naar de PullVue-app in die winkels, volgens de badgerichtlijnen van Apple en Google, en vallen niet onder de MIT-licentie.
 - De prijslinks zijn gewone verwijzingen naar externe sites; er wordt geen tekst of database van die sites meegeleverd.
 
 Sponsoring of een open-source-licentie verandert niets aan de rechten op materiaal van derden.
