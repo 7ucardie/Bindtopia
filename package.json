@@ -21,7 +21,7 @@
     "mcp": "node mcp/server.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "@tesseract.js-data/eng": "1.0.0",
     "sharp": "0.35.6",
     "tesseract.js": "7.0.0",
