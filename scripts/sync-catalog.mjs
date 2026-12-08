@@ -1,11 +1,15 @@
 import {readFile,writeFile,rename,mkdir} from 'node:fs/promises';import {pathToFileURL} from 'node:url';
 const root=new URL('../',import.meta.url);
-export function validateCatalog(cards,sets,previous=[]){
+// Upstream removals that were reviewed by hand (card ID -> reason with source). Only these may disappear during an automatic update.
+export const REVIEWED_REMOVALS=new Map([
+ ['det1-25','TCGdex cards-database #2598 (2026-11-19) removed "Lt. Yoshida": not a card of Detective Pikachu (18 official cards); https://github.com/tcgdex/cards-database/pull/2598'],
+]);
+export function validateCatalog(cards,sets,previous=[],reviewed=REVIEWED_REMOVALS){
  if(!Array.isArray(cards)||cards.length<20000||!Array.isArray(sets)||sets.length<150)throw Error('Onvolledige catalogus; bestaande index blijft behouden');
  const ids=new Set(),setIds=new Set();for(const s of sets){if(!s||typeof s.id!=='string'||typeof s.name!=='string'||!Number.isInteger(s.cardCount?.official)||!Number.isInteger(s.cardCount?.total)||(s.releaseDate!==undefined&&!/^\d{4}-\d{2}-\d{2}$/.test(s.releaseDate))||setIds.has(s.id))throw Error('Ongeldige of dubbele set');setIds.add(s.id)}
  for(const c of cards){if(!c||typeof c.id!=='string'||typeof c.name!=='string'||typeof c.localId!=='string'||ids.has(c.id)||!setIds.has(c.id.slice(0,c.id.lastIndexOf('-')))||(c.image&&!/^https:\/\/assets\.tcgdex\.net\//.test(c.image)))throw Error('Ongeldige kaart, set of afbeelding');ids.add(c.id)}
  // Never silently remove cards during an automatic update: source corrections require review.
- const removed=previous.filter(c=>!ids.has(c.id));if(removed.length)throw Error(`${removed.length} bestaande kaart-ID's ontbreken; handmatige controle vereist`);
+ const removed=previous.filter(c=>!ids.has(c.id)&&!reviewed.has(c.id));if(removed.length)throw Error(`${removed.length} bestaande kaart-ID's ontbreken; handmatige controle vereist`);
  return cards.map(c=>({...c,setId:c.id.slice(0,c.id.lastIndexOf('-'))})).sort((a,b)=>a.id.localeCompare(b.id,'en',{numeric:true}));
 }
 async function fetchList(path){let last;for(let n=0;n<3;n++){try{const response=await fetch('https://api.tcgdex.net/v2/en/'+path,{signal:AbortSignal.timeout(45000)});if(!response.ok)throw Error(path+': HTTP '+response.status);return await response.json()}catch(e){last=e;if(n<2)await new Promise(r=>setTimeout(r,(n+1)*1500))}}throw last}
