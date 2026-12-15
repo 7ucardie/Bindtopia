@@ -54,7 +54,7 @@ jobs:
     if: needs.gate.outputs.publish == 'true'
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment-retry.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -69,9 +69,21 @@ jobs:
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist
+      # deploy-pages sometimes looks up the artifact before GitHub lists it ("Found 0 artifact(s)") or gets a
+      # transient HTTP error creating the deployment; the second attempt below runs only if the first failed.
       - name: Deploy
         id: deployment
+        continue-on-error: true
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
-        # About 48,000 files (API and card pages): give GitHub more than the default 10 minutes to sync them.
+        # About 48,000 files (API and card pages): sync takes several minutes; 600000 ms is the action's maximum.
         with:
-          timeout: 1800000
+          timeout: 600000
+      - name: Wait before retrying the deployment
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - name: Deploy (retry)
+        id: deployment-retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          timeout: 600000
