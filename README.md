@@ -81,7 +81,7 @@ The collection is local to the current browser. It is not automatically synchron
 curl https://bindtopia.com/api/v1/cards/base1-4.json
 ```
 
-**MCP server.** Lets AI assistants such as Claude, Cursor or VS Code search the catalog. It runs locally over stdio, needs Node.js 22+, and reads the public API (plus TCGdex for card details and prices). It is hosted in this repository, so no npm account is needed.
+**MCP server.** Lets AI assistants such as Claude, Cursor or VS Code search the catalog. It runs locally over stdio, needs Node.js 26+, and reads the public API (plus TCGdex for card details and prices). It is hosted in this repository, so no npm account is needed.
 
 | Tool | What it does |
 | --- | --- |
